@@ -151,9 +151,11 @@ img.MathJax_strut {border: 0!important; padding: 0!important; margin: 0!importan
         
       <h1 class="h1 post-title">
       <center>
-      <a href="https://visualmimic.github.io/" class="post-link">VisualMimic</a>
-      <br style="line-height: 0.5;">
-      <span style="font-size: 1.35vw; color: #8C1515; margin-top: -9px; display: block;">Visual Humanoid Loco-Manipulation via Motion Tracking and Generation</span>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: -8px;">
+        <span class="copy-link-icon" onclick="copyToClipboard('https://yanjieze.com/humanoid-foundation/#VisualMimic')" style="cursor: pointer; font-size: 0.8em; color: #8C1515; opacity: 0.7; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'" title="Copy link to this section">🔗</span>
+        <a href="https://visualmimic.github.io/" class="post-link">VisualMimic</a>
+      </div>
+      <span style="font-size: 1.35vw; color: #8C1515; display: block;">Visual Humanoid Loco-Manipulation via Motion Tracking and Generation</span>
       </center>
       </h1>
     <h5 style="margin-top: 0px;"><center> 
@@ -197,9 +199,11 @@ img.MathJax_strut {border: 0!important; padding: 0!important; margin: 0!importan
         
       <h1 class="h1 post-title">
       <center>
-      <a href="https://github.com/YanjieZe/GMR" class="post-link">GMR</a>
-      <br style="line-height: 0.5;">
-      <span style="font-size: 1.35vw; color: #8C1515; margin-top: -9px; display: block;">General Motion Retargeting</span>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: -8px;">
+        <span class="copy-link-icon" onclick="copyToClipboard('https://yanjieze.com/humanoid-foundation/#GMR')" style="cursor: pointer; font-size: 0.8em; color: #8C1515; opacity: 0.7; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'" title="Copy link to this section">🔗</span>
+        <a href="https://github.com/YanjieZe/GMR" class="post-link">GMR</a>
+      </div>
+      <span style="font-size: 1.35vw; color: #8C1515; display: block;">General Motion Retargeting</span>
       </center>
       </h1>
     <h5 style="margin-top: 0px;"><center>
@@ -233,9 +237,11 @@ img.MathJax_strut {border: 0!important; padding: 0!important; margin: 0!importan
         
       <h1 class="h1 post-title">
       <center>
-      <a href="https://yanjieze.com/TWIST" class="post-link">TWIST</a>
-      <br style="line-height: 0.5;">
-      <span style="font-size: 1.35vw; color: #8C1515; margin-top: -9px; display: block;">Teleoperated Whole-Body Imitation System</span>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: -8px;">
+        <span class="copy-link-icon" onclick="copyToClipboard('https://yanjieze.com/humanoid-foundation/#TWIST')" style="cursor: pointer; font-size: 0.8em; color: #8C1515; opacity: 0.7; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'" title="Copy link to this section">🔗</span>
+        <a href="https://yanjieze.com/TWIST" class="post-link">TWIST</a>
+      </div>
+      <span style="font-size: 1.35vw; color: #8C1515; display: block;">Teleoperated Whole-Body Imitation System</span>
       </center>
       </h1>
     <h5 style="margin-top: 0px;"><center> 
@@ -303,6 +309,46 @@ img.MathJax_strut {border: 0!important; padding: 0!important; margin: 0!importan
 
   ga('create', 'UA-101338021-1', 'auto');
   ga('send', 'pageview');
+
+  // Function to copy link to clipboard
+  function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(function() {
+      // Show a temporary success message
+      const message = document.createElement('div');
+      message.textContent = 'Link copied!';
+      message.style.position = 'fixed';
+      message.style.top = '50%';
+      message.style.left = '50%';
+      message.style.transform = 'translate(-50%, -50%)';
+      message.style.padding = '10px 20px';
+      message.style.backgroundColor = 'rgba(0,0,0,0.8)';
+      message.style.color = 'white';
+      message.style.borderRadius = '5px';
+      message.style.zIndex = '1000';
+      message.style.fontSize = '14px';
+      
+      document.body.appendChild(message);
+      
+      // Remove the message after 2 seconds
+      setTimeout(function() {
+        document.body.removeChild(message);
+      }, 2000);
+    }, function(err) {
+      console.error('Failed to copy text: ', err);
+      // Fallback for older browsers
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        alert('Link copied to clipboard!');
+      } catch (err) {
+        console.error('Fallback copy failed: ', err);
+      }
+      document.body.removeChild(textArea);
+    });
+  }
 
 </script>
 
