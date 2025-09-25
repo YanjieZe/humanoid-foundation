@@ -155,3 +155,15 @@ html {
 .post[id] {
     scroll-margin-top: 100px; /* Adjust based on your header height */
 }
+
+/* Increase title width for better display */
+.h1.post-title {
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+@media screen and (min-width: 32em) {
+    .h1.post-title {
+        max-width: 95%;
+    }
+}
